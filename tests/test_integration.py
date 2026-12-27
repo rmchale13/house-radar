@@ -81,7 +81,7 @@ async def test_dry_then_rain_then_trouble(hass, noaa):
     st = lambda i: hass.states.get(i).state  # noqa: E731
     assert st("binary_sensor.house_radar_raining") == "off"
     assert float(st("sensor.house_radar_rain_rate")) == 0
-    assert st("sensor.house_radar_next_hour") == "No rain expected."
+    assert st("sensor.house_radar_rain_outlook") == "No rain expected in the next 30 min."
     assert st("sensor.house_radar_rain_starts_in") == "unknown"
     assert st("sensor.house_radar_precipitation_mark") == "none"
 
@@ -89,7 +89,7 @@ async def test_dry_then_rain_then_trouble(hass, noaa):
     noaa.rate = 5.0
     await tick(hass)
     assert st("binary_sensor.house_radar_raining") == "on"
-    assert st("sensor.house_radar_next_hour").startswith("Rain")
+    assert st("sensor.house_radar_rain_outlook").startswith("Rain")
 
     noaa.flag_fail = True
     await tick(hass)

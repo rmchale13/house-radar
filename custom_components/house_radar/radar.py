@@ -21,7 +21,7 @@ HALF = 110  # cells kept on each side of the house; a cell is 0.01 degree, about
 WET = 0.1  # mm/h; anything lighter counts as dry
 MAX_RAW = 60 * 1024 * 1024
 MAX_SHIFT = 40  # cells between two maps
-LEADS = range(5, 61, 5)
+LEADS = range(5, 36, 5)  # replays of past storms showed little skill beyond 30 minutes
 
 _KEY = re.compile(r"<Key>([^<]+_(\d{8}-\d{6})\.grib2\.gz)</Key>")
 
@@ -40,7 +40,7 @@ class Frame:
 
 @dataclass
 class Outlook:
-    """Expected change in the next hour, in minutes from now."""
+    """Expected change in the next 30 minutes, in minutes from now."""
 
     starts: int | None = None
     ends: int | None = None
@@ -173,7 +173,7 @@ def motion(old: Frame, new: Frame) -> tuple[float, float] | None:
 
 
 def outlook(frame: Frame, move: tuple[float, float] | None, age: float) -> Outlook:
-    """Slide the current rain along its path for the next hour.
+    """Slide the current rain along its path for the next 30 minutes.
 
     age is how many minutes old the map is. Growth and decay are not predicted.
     """
@@ -224,14 +224,14 @@ def strength(rate: float) -> str:
 
 
 def summary(rate: float, look: Outlook) -> str:
-    """One sentence about the next hour."""
+    """One sentence about the next 30 minutes."""
     if rate >= WET:
         word = strength(rate)
         if look.ends is None:
             return f"{word} now."
         return f"{word} ending in {look.ends} min{', returning later' if look.returns else ''}."
     if look.starts is None:
-        return "No rain expected."
+        return "No rain expected in the next 30 min."
     tail = "" if look.ends is None else f", ending {look.ends - look.starts} min later"
     return f"{strength(look.rate)} starting in {look.starts} min{tail}."
 

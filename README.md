@@ -11,11 +11,20 @@ A small Home Assistant integration that tells you whether radar sees rain at you
 |---|---|
 | Raining | On while the radar measures at least 0.1 mm/h at your home |
 | Rain rate | How hard it is raining |
-| Next hour | A sentence such as "Rain starting in 20 min." |
+| Rain outlook | A sentence such as "Rain starting in 20 min." |
 | Rain starts in / Rain ends in | Minutes, or unknown when nothing is expected |
 | Precipitation mark, Map time | For checking |
 
-The next-hour outlook slides the current rain along its recent path. It does not predict new showers forming or old ones fading.
+The outlook covers the next 30 minutes. It slides the current rain along its recent path, and does not predict new showers forming or old ones fading.
+
+Replay of 2,400 Florida points on six summer 2026 afternoons (`tests/storm_check.py`), near existing showers:
+
+| Outlook said rain in | Said | Rain came within about an hour | Rain that really started then | Had a warning |
+|---|---|---|---|---|
+| up to 15 min | 45 | 34 | 56 | 28 |
+| 15 to 30 min | 27 | 18 | 57 | 25 |
+
+About half of the predicted endings were within 10 minutes. This compares radar with later radar, not with a rain gauge.
 
 ## Privacy
 

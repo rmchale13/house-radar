@@ -1,4 +1,4 @@
-"""Replay NOAA's archive and score the next-hour outlook. Runs in a Pyodide browser console.
+"""Replay NOAA's archive and score the rain outlook. Runs in a Pyodide browser console.
 
     from pyodide.http import pyfetch
     exec(await (await pyfetch("<raw url of this file>")).string())

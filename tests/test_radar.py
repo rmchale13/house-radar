@@ -1,4 +1,4 @@
-"""Checks for the radar reader and the next-hour outlook. All places are made up."""
+"""Checks for the radar reader and the 30-minute outlook. All places are made up."""
 
 from datetime import datetime, timedelta, timezone
 import gzip
@@ -100,7 +100,7 @@ def storm(cy, cx, when, peak=20.0, r=9.0, extra=()):
 @pytest.mark.parametrize(("vy", "vx"), [(0, 0.8), (0.5, 0.5), (-0.7, 0.2), (0, -1.2), (1.0, -0.4)])
 def test_motion_and_arrival(vy, vx):
     speed = float(np.hypot(vy, vx))
-    dist = 45
+    dist = 34
     cy, cx = 110 - vy / speed * dist, 110 - vx / speed * dist
     old = storm(cy - vy * 10, cx - vx * 10, T0)
     new = storm(cy, cx, T0 + timedelta(minutes=10))
@@ -109,7 +109,7 @@ def test_motion_and_arrival(vy, vx):
     look = radar.outlook(new, move, 4)
     truth = [m for m in range(1, 70)
              if radar.here(storm(cy + vy * (m + 4), cx + vx * (m + 4), T0)) >= radar.WET]
-    if truth[0] <= 50:
+    if truth[0] <= 25:
         assert look.starts == pytest.approx(truth[0], abs=8)
     if look.ends is not None:
         assert look.ends > look.starts
@@ -121,15 +121,15 @@ def test_passing_storm_misses():
 
 
 def test_ending():
-    old, new = storm(110, 100, T0), storm(110, 110, T0 + timedelta(minutes=10))
+    old, new = storm(110, 112, T0), storm(110, 122, T0 + timedelta(minutes=10))
     look = radar.outlook(new, radar.motion(old, new), 2)
-    assert look.starts is None and 20 <= look.ends <= 45
+    assert look.starts is None and 5 <= look.ends <= 30
 
 
 def test_dry_or_unclear():
     dry = storm(0, 0, T0, peak=0.0)
     assert radar.motion(dry, storm(110, 110, T0 + timedelta(minutes=10))) is None
-    assert radar.summary(0, radar.outlook(dry, None, 3)) == "No rain expected."
+    assert radar.summary(0, radar.outlook(dry, None, 3)) == "No rain expected in the next 30 min."
     rng = np.random.default_rng(3)
     a, b = (radar.Frame(T0 + timedelta(minutes=m), (rng.random((221, 221)) > 0.98).astype("f4") * 5)
             for m in (0, 10))

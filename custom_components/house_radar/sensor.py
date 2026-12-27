@@ -1,4 +1,4 @@
-"""Rain rate, next-hour outlook and map time."""
+"""Rain rate, outlook and map time."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -36,7 +36,7 @@ SENSORS = (
         value=lambda d: d.rate,
     ),
     RadarSensorDescription(
-        key="next_hour", name="Next hour", icon="mdi:radar", value=lambda d: d.summary
+        key="rain_outlook", name="Rain outlook", icon="mdi:radar", value=lambda d: d.summary
     ),
     RadarSensorDescription(
         key="rain_starts",

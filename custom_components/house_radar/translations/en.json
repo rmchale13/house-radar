@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "House Radar",
+        "description": "Adds rain at your home from NOAA's national radar map. It uses the home location already saved in Home Assistant and never sends it anywhere. No account is needed."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "House Radar is already set up."
+    }
+  }
+}

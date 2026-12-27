@@ -1,0 +1,13 @@
+{
+  "domain": "house_radar",
+  "name": "House Radar",
+  "codeowners": ["@rmchale13"],
+  "config_flow": true,
+  "documentation": "https://github.com/rmchale13/house-radar",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/rmchale13/house-radar/issues",
+  "requirements": ["numpy", "Pillow"],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

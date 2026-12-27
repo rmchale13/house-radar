@@ -44,7 +44,8 @@ def wet_mask(f):
     return n >= 5
 
 
-async def run(day, times, sites=500, seed=1):
+async def run(day, times, sites=500, seed=1, box=None):
+    """box is (south, north, west, east) to keep to one region."""
     if radar is None:
         await load()
     rng, rows = random.Random(seed), []
@@ -57,6 +58,9 @@ async def run(day, times, sites=500, seed=1):
         while spots < sites and tries < 60000:
             tries += 1
             r, c = rng.randrange(111, 3387), rng.randrange(111, 3387)
+            if box:
+                r = rng.randrange(max(111, round(HALF - (box[1] - LAT0) * 100)), min(3387, round(HALF - (box[0] - LAT0) * 100)))
+                c = rng.randrange(max(111, round(HALF + (box[2] - LON0) * 100)), min(3387, round(HALF + (box[3] - LON0) * 100)))
             win = np.s_[r - 110 : r + 111, c - 110 : c + 111]
             if (new[win] < 0).any() or (new[win] >= 1).sum() < 60:
                 continue
@@ -72,8 +76,8 @@ async def run(day, times, sites=500, seed=1):
             rows.append((hhmm, lat, lon, dry, look.starts, first, look.ends, last, look.speed_kmh))
         print(hhmm, "spots", spots, "of", tries)
         del old, new, future
-    globals()["ROWS"] = rows
-    report(rows)
+    globals().setdefault("ROWS", []).extend((day, *x) for x in rows)
+    report(rows, day)
 
 
 def report(rows, label="all"):

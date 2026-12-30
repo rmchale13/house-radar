@@ -33,9 +33,9 @@ It uses about 200 MB of downloads a day.
 
 ## Install
 
-1. In HACS, open the menu, choose **Custom repositories**, add `https://github.com/rmchale13/house-radar` as an **Integration**.
-2. Download **House Radar** and restart Home Assistant.
-3. Go to **Settings > Devices & services > Add integration** and choose **House Radar**.
+1. In Home Assistant's **Marketplace**, choose **Add from link** and enter `https://github.com/rmchale13/house-radar`. (With HACS, add the same address as a custom repository of type Integration.)
+2. Install **House Radar**. Restart Home Assistant if it asks.
+3. Set it up from the same page, or from **Settings > Devices & services > Add integration**.
 
 ## Tests
 
